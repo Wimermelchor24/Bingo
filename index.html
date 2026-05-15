@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bingo Pro - Generador y Juego</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Librería para generar Códigos QR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <header class="app-header no-print">
+        <h1>Bingo Pro</h1>
+        <nav>
+            <button class="nav-btn active" onclick="switchTab('juego')">Panel de Juego</button>
+            <button class="nav-btn" onclick="switchTab('generador')">Generador de Cartillas</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SECCIÓN DE JUEGO -->
+        <section id="juego" class="tab-content active no-print">
+            <div class="game-container">
+                <div class="left-panel">
+                    <div class="current-number-display">
+                        <span id="current-letter">?</span>
+                        <span id="current-number">--</span>
+                    </div>
+                    <button id="draw-btn" class="primary-btn">Sacar Número</button>
+                    <button id="reset-game-btn" class="danger-btn">Reiniciar Juego</button>
+                    
+                    <div class="recent-numbers">
+                        <h3>Últimos números:</h3>
+                        <div id="recent-list" class="recent-list"></div>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <h2>Tablero de Control</h2>
+                    <div id="bingo-board" class="bingo-board">
+                        <!-- Se llena con JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE GENERADOR -->
+        <section id="generador" class="tab-content">
+            <div class="generator-controls no-print">
+                <h2>Generador de Cartillas</h2>
+                <div class="controls-row">
+                    <label>Cantidad a generar:</label>
+                    <input type="number" id="card-count" min="1" max="500" value="4">
+                    <button id="generate-btn" class="primary-btn">Generar Cartillas</button>
+                    <button onclick="window.print()" class="secondary-btn">Imprimir / Guardar PDF</button>
+                </div>
+                <p class="hint">Recomendación: Configura tu impresora sin márgenes para aprovechar el espacio.</p>
+            </div>
+
+            <!-- Aquí se imprimirán las cartillas -->
+            <div id="cards-container" class="cards-container">
+                <!-- Se llena con JS -->
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
